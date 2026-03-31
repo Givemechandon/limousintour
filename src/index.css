@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Font - Master of Break for Brand Name */
+@font-face {
+  font-family: 'Master of Break';
+  src: url('/fonts/master_of_break.ttf') format('truetype'),
+       url('/fonts/master_of_break.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Import Playfair Display for elegant headings */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* Limousin Tour - Dark Luxury Design System */
+@layer base {
+  :root {
+    /* Dark Luxury Theme - Black & Gold */
+    --background: 0 0% 4%;
+    --foreground: 43 35% 85%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 43 35% 85%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 43 35% 85%;
+
+    /* Gold Primary */
+    --primary: 43 45% 59%;
+    --primary-foreground: 0 0% 4%;
+
+    /* Dark Secondary */
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 43 35% 85%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 43 20% 55%;
+
+    /* Gold Accent */
+    --accent: 43 55% 50%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 43 35% 85%;
+
+    --border: 43 30% 20%;
+    --input: 0 0% 12%;
+    --ring: 43 45% 59%;
+
+    --radius: 0.25rem;
+
+    /* Custom Luxury Colors */
+    --gold: 43 45% 59%;
+    --gold-light: 43 50% 70%;
+    --gold-dark: 43 40% 45%;
+    --black-deep: 0 0% 4%;
+    --black-soft: 0 0% 8%;
+    --black-muted: 0 0% 12%;
+    --cream: 43 35% 85%;
+    --cream-muted: 43 20% 65%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43, 55%, 60%) 0%, hsl(43, 40%, 45%) 100%);
+    --gradient-gold-shimmer: linear-gradient(90deg, hsl(43, 40%, 45%) 0%, hsl(43, 60%, 70%) 50%, hsl(43, 40%, 45%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(0, 0%, 6%) 0%, hsl(0, 0%, 2%) 100%);
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(0, 0%, 4%) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 4px 30px -10px hsl(43, 45%, 59%, 0.3);
+    --shadow-elegant: 0 25px 50px -12px hsl(0, 0%, 0%, 0.5);
+    --shadow-glow: 0 0 40px hsl(43, 45%, 59%, 0.15);
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 43 35% 85%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* Brand Name Font */
+  .font-brand {
+    font-family: 'Master of Break', serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* Elegant Heading Font */
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* Body Font */
+  .font-body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  /* Gold Text Gradient */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(43, 55%, 65%) 0%, hsl(43, 40%, 50%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold Shimmer Animation */
+  .shimmer-gold {
+    background: linear-gradient(90deg, hsl(43, 40%, 45%) 0%, hsl(43, 60%, 70%) 50%, hsl(43, 40%, 45%) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Elegant Border */
+  .border-gold {
+    border-color: hsl(43, 45%, 59%);
+  }
+
+  .border-gold-subtle {
+    border-color: hsl(43, 30%, 25%);
+  }
+
+  /* Luxury Button Styles */
+  .btn-luxury {
+    @apply relative overflow-hidden px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.2em];
+    background: linear-gradient(135deg, hsl(43, 55%, 60%) 0%, hsl(43, 40%, 45%) 100%);
+    color: hsl(0, 0%, 4%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px -10px hsl(43, 45%, 59%, 0.5);
+  }
+
+  .btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .btn-luxury:hover::before {
+    left: 100%;
+  }
+
+  /* Outline Luxury Button */
+  .btn-luxury-outline {
+    @apply relative px-8 py-4 font-display text-sm font-semibold uppercase tracking-[0.2em];
+    background: transparent;
+    border: 1px solid hsl(43, 45%, 59%);
+    color: hsl(43, 45%, 59%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-luxury-outline:hover {
+    background: hsl(43, 45%, 59%);
+    color: hsl(0, 0%, 4%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px -10px hsl(43, 45%, 59%, 0.5);
+  }
+
+  /* Section Divider */
+  .divider-gold {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(43, 45%, 59%), transparent);
+  }
+
+  /* Card Luxury */
+  .card-luxury {
+    @apply relative overflow-hidden;
+    background: linear-gradient(180deg, hsl(0, 0%, 8%) 0%, hsl(0, 0%, 5%) 100%);
+    border: 1px solid hsl(43, 30%, 20%);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-luxury:hover {
+    border-color: hsl(43, 45%, 40%);
+    box-shadow: 0 0 60px -20px hsl(43, 45%, 59%, 0.2);
+  }
+
+  /* Input Luxury */
+  .input-luxury {
+    @apply w-full px-6 py-4 font-body text-lg;
+    background: hsl(0, 0%, 8%);
+    border: 1px solid hsl(43, 30%, 20%);
+    color: hsl(43, 35%, 85%);
+    transition: all 0.3s ease;
+  }
+
+  .input-luxury:focus {
+    outline: none;
+    border-color: hsl(43, 45%, 59%);
+    box-shadow: 0 0 20px -5px hsl(43, 45%, 59%, 0.2);
+  }
+
+  .input-luxury::placeholder {
+    color: hsl(43, 20%, 45%);
+  }
+
+  /* Fade In Animation */
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Parallax Overlay */
+  .hero-overlay {
+    background: linear-gradient(180deg, 
+      hsl(0, 0%, 4%, 0.4) 0%, 
+      hsl(0, 0%, 4%, 0.6) 50%,
+      hsl(0, 0%, 4%, 1) 100%
+    );
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(0, 0%, 4%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(43, 30%, 25%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(43, 45%, 40%);
+}
+
+/* Hide Lovable Badge */
+#lovable-badge,
+#lovable-badge *,
+[data-lovable-badge],
+[data-lovable],
+a[href*="lovable.dev" i],
+a[href*="lovable.app" i] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
